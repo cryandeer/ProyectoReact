@@ -1,31 +1,48 @@
-const Navbar = ({ seccionActiva, setSeccionActiva }) => {
-  const links = [
-    { id: 'home', label: 'Inicio', icon: '🏠' },
-    { id: 'software', label: 'Desarrollo de Software', icon: '💻' },
-    { id: 'galeria', label: 'Galería', icon: '🖼️' },
-    { id: 'ubicacion', label: 'Ubicación', icon: '📍' },
-  ];
+import { NavLink, Link } from 'react-router-dom';
+import styles from './Navbar.module.css';
 
+const Navbar = () => {
   return (
-    <nav className="navbar">
-      <div className="navbar-container">
-        <div className="navbar-logo" onClick={() => setSeccionActiva('home')}>
-          <span className="logo-badge">INJU</span>
-          <span className="logo-text">Tech Portal</span>
-        </div>
+    <nav className={styles.navbar}>
+      <div className={styles.container}>
+        <Link to="/" className={styles.logo}>
+          <span className={styles.logoBadge}>INJU</span>
+          <span className={styles.logoText}>Tech Portal</span>
+        </Link>
 
-        <ul className="navbar-menu">
-          {links.map((link) => (
-            <li key={link.id}>
-              <button
-                className={`nav-btn ${seccionActiva === link.id ? 'active' : ''}`}
-                onClick={() => setSeccionActiva(link.id)}
-              >
-                <span className="nav-icon">{link.icon}</span>
-                {link.label}
-              </button>
-            </li>
-          ))}
+        <ul className={styles.menu}>
+          <li>
+            <NavLink 
+              to="/" 
+              className={({ isActive }) => `${styles.navLink} ${isActive ? styles.active : ''}`}
+            >
+              <span>🏠</span> Inicio
+            </NavLink>
+          </li>
+          <li>
+            <NavLink 
+              to="/about" 
+              className={({ isActive }) => `${styles.navLink} ${isActive ? styles.active : ''}`}
+            >
+              <span>💻</span> Desarrollo de Software
+            </NavLink>
+          </li>
+          <li>
+            <NavLink 
+              to="/galerias" 
+              className={({ isActive }) => `${styles.navLink} ${isActive ? styles.active : ''}`}
+            >
+              <span>🖼️</span> Galería
+            </NavLink>
+          </li>
+          <li>
+            <NavLink 
+              to="/ubicacion" 
+              className={({ isActive }) => `${styles.navLink} ${isActive ? styles.active : ''}`}
+            >
+              <span>📍</span> Ubicación
+            </NavLink>
+          </li>
         </ul>
       </div>
     </nav>

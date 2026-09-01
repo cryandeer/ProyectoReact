@@ -1,3 +1,5 @@
+import styles from './Galeria.module.css';
+
 const Galeria = () => {
   const fotos = [
     {
@@ -33,7 +35,7 @@ const Galeria = () => {
   ];
 
   return (
-    <div className="tab-content slide-up">
+    <div className="slide-up">
       <section className="card">
         <div className="card-header">
           <span className="card-tag">Fotografías</span>
@@ -43,13 +45,13 @@ const Galeria = () => {
           </p>
         </div>
 
-        <div className="gallery-grid">
+        <div className={styles.galleryGrid}>
           {fotos.map((foto, index) => (
-            <div key={index} className="gallery-item">
+            <div key={index} className={styles.galleryItem}>
               <img src={foto.url} alt={foto.titulo} loading="lazy" />
-              <div className="gallery-overlay">
-                <span className="gallery-cat">{foto.categoria}</span>
-                <h4 className="gallery-title">{foto.titulo}</h4>
+              <div className={styles.overlay}>
+                <span className={styles.category}>{foto.categoria}</span>
+                <h4 className={styles.title}>{foto.titulo}</h4>
               </div>
             </div>
           ))}

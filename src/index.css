@@ -35,87 +35,6 @@ html, body {
 }
 
 /* =========================================
-   NAVBAR
-   ========================================= */
-.navbar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border-color);
-  padding: 0.75rem 1.5rem;
-}
-
-.navbar-container {
-  max-width: 900px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.navbar-logo {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  cursor: pointer;
-}
-
-.logo-badge {
-  background: var(--primary);
-  color: white;
-  padding: 0.25rem 0.6rem;
-  border-radius: 6px;
-  font-weight: 800;
-  font-size: 0.85rem;
-}
-
-.logo-text {
-  font-weight: 700;
-  font-size: 1.1rem;
-  color: var(--text-main);
-  letter-spacing: -0.02em;
-}
-
-.navbar-menu {
-  display: flex;
-  list-style: none;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.nav-btn {
-  background: transparent;
-  border: 1px solid transparent;
-  color: var(--text-muted);
-  padding: 0.5rem 0.9rem;
-  border-radius: 8px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  transition: all 0.2s ease;
-}
-
-.nav-btn:hover {
-  color: var(--text-main);
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.nav-btn.active {
-  background: rgba(79, 70, 229, 0.25);
-  border-color: rgba(99, 102, 241, 0.5);
-  color: #ffffff;
-  box-shadow: 0 0 15px rgba(79, 70, 229, 0.3);
-}
-
-/* =========================================
    HEADER PRINCIPAL
    ========================================= */
 .main-header {
@@ -204,75 +123,55 @@ html, body {
 }
 
 /* =========================================
-   BOTONES
+   BOTONES (Funciona con <button> y <Link>)
    ========================================= */
 .btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   padding: 0.75rem 1.5rem;
   font-size: 0.95rem;
   font-weight: 600;
   border-radius: 8px;
-  border: none;
+  border: 1px solid transparent;
   cursor: pointer;
+  text-decoration: none !important;
   transition: all 0.2s ease;
+  line-height: 1.2;
 }
 
 .btn-primary {
-  background: var(--primary);
-  color: white;
+  background: var(--primary) !important;
+  color: #ffffff !important;
   box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4);
 }
 
 .btn-primary:hover {
-  background: var(--primary-hover);
+  background: var(--primary-hover) !important;
   transform: translateY(-2px);
 }
 
 .btn-secondary {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--text-main);
-  border: 1px solid var(--border-color);
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border-color) !important;
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.15) !important;
   transform: translateY(-2px);
 }
 
 .btn-outline {
   background: transparent;
-  color: var(--text-muted);
-  border: 1px solid var(--border-color);
+  color: var(--text-muted) !important;
+  border: 1px solid var(--border-color) !important;
 }
 
 .btn-outline:hover {
-  color: var(--text-main);
-  border-color: rgba(255, 255, 255, 0.3);
-}
-
-/* =========================================
-   HERO / HOME
-   ========================================= */
-.hero-card {
-  text-align: center;
-  padding: 2.5rem 1.5rem;
-}
-
-.hero-title {
-  font-size: 2rem;
-  margin: 0.5rem 0;
-  color: var(--text-main);
-}
-
-.hero-desc {
-  max-width: 600px;
-  margin: 0 auto 1.5rem;
-}
-
-.hero-actions {
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
-  flex-wrap: wrap;
+  color: var(--text-main) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
 }
 
 /* =========================================
@@ -394,192 +293,8 @@ html, body {
 }
 
 /* =========================================
-   DESARROLLO DE SOFTWARE & EMPLEOS
+   ANIMACIONES
    ========================================= */
-.software-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-
-.stat-card {
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid var(--border-color);
-  padding: 1.25rem;
-  border-radius: 10px;
-  text-align: center;
-}
-
-.stat-num {
-  display: block;
-  font-size: 1.8rem;
-  font-weight: 800;
-  color: var(--accent);
-}
-
-.stat-label {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-}
-
-.jobs-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.25rem;
-  margin-top: 1.5rem;
-}
-
-.job-card {
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid var(--border-color);
-  padding: 1.25rem;
-  border-radius: 12px;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.job-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(99, 102, 241, 0.4);
-}
-
-.job-header {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.75rem;
-}
-
-.job-icon {
-  font-size: 1.8rem;
-}
-
-.job-title {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--text-main);
-}
-
-.job-salary {
-  font-size: 0.8rem;
-  color: var(--accent);
-  font-weight: 600;
-}
-
-.job-desc {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  line-height: 1.4;
-}
-
-/* =========================================
-   GALERÍA
-   ========================================= */
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-
-.gallery-item {
-  position: relative;
-  border-radius: 12px;
-  overflow: hidden;
-  height: 200px;
-  border: 1px solid var(--border-color);
-}
-
-.gallery-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s ease;
-}
-
-.gallery-item:hover img {
-  transform: scale(1.08);
-}
-
-.gallery-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.2) 60%, transparent 100%);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 1rem;
-  transition: opacity 0.2s ease;
-}
-
-.gallery-cat {
-  font-size: 0.7rem;
-  color: #818cf8;
-  text-transform: uppercase;
-  font-weight: 700;
-}
-
-.gallery-title {
-  font-size: 0.95rem;
-  color: #ffffff;
-  margin-top: 0.2rem;
-}
-
-/* =========================================
-   UBICACIÓN
-   ========================================= */
-.location-info-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1rem;
-  margin: 1.25rem 0 1.75rem;
-}
-
-.location-item {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  background: rgba(15, 23, 42, 0.5);
-  border: 1px solid var(--border-color);
-  padding: 1rem;
-  border-radius: 10px;
-}
-
-.location-icon {
-  font-size: 1.5rem;
-}
-
-.location-item strong {
-  display: block;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-}
-
-.location-item p {
-  font-size: 0.95rem;
-  color: var(--text-main);
-  margin-top: 0.1rem;
-}
-
-.map-container {
-  overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid var(--border-color);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-}
-
-/* =========================================
-   FOOTER & ANIMACIONES
-   ========================================= */
-.main-footer {
-  text-align: center;
-  padding: 2rem 1rem;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  border-top: 1px solid var(--border-color);
-}
-
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
