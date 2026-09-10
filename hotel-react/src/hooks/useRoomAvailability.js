@@ -1,4 +1,4 @@
-import { useState, useDebugValue } from 'react';
+import { useState, useEffect, useDebugValue } from 'react';
 
 /**
  * 🏷️ Hook 5: useDebugValue
@@ -6,6 +6,11 @@ import { useState, useDebugValue } from 'react';
  */
 export function useRoomAvailability(initialStock) {
   const [stock, setStock] = useState(initialStock);
+
+  // Sincronizar el stock local cuando cambie la prop desde el padre (ej. tras reservar)
+  useEffect(() => {
+    setStock(initialStock);
+  }, [initialStock]);
 
   useDebugValue(
     stock > 0 
